@@ -2,7 +2,7 @@
 
 **Team 5:** Soumyajyoti Datta, Sindhuja Davuluri, Breno Sader, Diego Alpízar
 **Course:** AI Methods I – Day 4: Neural networks and computer vision (IAAC MaAI 2026/27)
-**Track:** A2 — image classifier with a pretrained CNN (church style classifier). This is the team's Day 4 submission; the folder is still named `trackB/`.
+**Track:** A2 — image classifier with a pretrained CNN (church style classifier). This is the team's Day 4 submission.
 **Model on Hugging Face:** https://huggingface.co/iaac-maai/day4_team5_church_style_classifier
 
 ![What the model does: test images with the true and predicted style](figures/12_test_predictions.png)
@@ -27,7 +27,7 @@ The [public dataset page](https://zenodo.org/records/5166987) and [direct file l
 
 ## Track A2 structure
 
-Paths below are relative to `trackB/`. The shared environment, repository index, and code licence are at the repository root.
+Paths below are relative to `trackA2/`. The shared environment, repository index, and code licence are at the repository root.
 
 ```
 ├── data/                       # downloaded data (not committed): labels, metadata, resized images
@@ -47,10 +47,10 @@ Paths below are relative to `trackB/`. The shared environment, repository index,
 python -m venv .venv
 .venv\Scripts\activate           # macOS / Linux: source .venv/bin/activate
 pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126   # NVIDIA GPU; omit the index URL for CPU
-pip install -r trackB/requirements.txt
+pip install -r trackA2/requirements.txt
 ```
 
-Open `trackB/notebook/neural_network.ipynb` from the repository root, select the `.venv` kernel and run all cells. The first run downloads about 3.5 GB once (about 20 minutes: Zenodo allows 133 requests per minute). The exported checkpoint was trained on **NVIDIA GeForce RTX 4070 Laptop GPU**; the three training runs took about **2 minutes in total** (0.9, 0.9 and 0.3 minutes, see `models/experiments.csv`), so the image download is by far the slowest step. See `models/run_metadata.json` for run details. Without a GPU, the notebook sets `TRAIN = False` and uses the published weights from Hugging Face.
+Open `trackA2/notebook/neural_network.ipynb` from the repository root, select the `.venv` kernel and run all cells. The first run downloads about 3.5 GB once (about 20 minutes: Zenodo allows 133 requests per minute). The exported checkpoint was trained on **NVIDIA GeForce RTX 4070 Laptop GPU**; the three training runs took about **2 minutes in total** (0.9, 0.9 and 0.3 minutes, see `models/experiments.csv`), so the image download is by far the slowest step. See `models/run_metadata.json` for run details. Without a GPU, the notebook sets `TRAIN = False` and uses the published weights from Hugging Face.
 
 ## Approach
 
@@ -111,4 +111,4 @@ Code released under the [MIT License](../LICENSE). The model is released under t
 
 ## Predict without the dataset
 
-The trained weights (`model.pt`) are not committed to GitHub; they live on [Hugging Face](https://huggingface.co/iaac-maai/day4_team5_church_style_classifier). From the repository root, run `python trackB/models/predict.py "path/to/church.jpg"`: the script downloads `model.pt` and `classes.json` from Hugging Face (needs `huggingface_hub`). To predict offline, put `model.pt` and `classes.json` in a folder and add `--model-dir <folder>`. See the [model card](models/README.md) for installation, online downloads, offline prediction, and retraining instructions.
+The trained weights (`model.pt`) are not committed to GitHub; they live on [Hugging Face](https://huggingface.co/iaac-maai/day4_team5_church_style_classifier). From the repository root, run `python trackA2/models/predict.py "path/to/church.jpg"`: the script downloads `model.pt` and `classes.json` from Hugging Face (needs `huggingface_hub`). To predict offline, put `model.pt` and `classes.json` in a folder and add `--model-dir <folder>`. See the [model card](models/README.md) for installation, online downloads, offline prediction, and retraining instructions.

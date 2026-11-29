@@ -9,4 +9,4 @@
 
 Use the model definitions and feature engineering in [the notebook](../notebook/neural_networks_trackA.ipynb). To reload the MLP, reconstruct `HousePriceMLP` with the checkpoint's feature count, load its state dictionary, apply the saved imputer and scaler in the original feature order, and call `eval()` before prediction. Convert predicted log10 prices back to AUD with `10 ** prediction`.
 
-Each supervised pipeline must receive the same features used to fit it; inspect the corresponding notebook section before inference. These files were moved without changing their contents. The church classifier and its class labels are in [Track A2](../../trackB/models/README.md).
+Each supervised pipeline must receive the same features used to fit it; inspect the corresponding notebook section before inference. These files were moved without changing their contents. The church classifier and its class labels are in [Track A2](../../trackA2/models/README.md).

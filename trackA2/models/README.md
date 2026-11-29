@@ -96,7 +96,7 @@ The dataset is publicly available from the [WikiChurches dataset page on Zenodo]
 | `image_meta.json` | [Download image metadata](https://zenodo.org/api/records/5166987/files/image_meta.json/content) | Image source, author and licence information |
 | `churches.json` | [Download church metadata](https://zenodo.org/api/records/5166987/files/churches.json/content) | Church identifiers and building metadata |
 
-**For training or evaluation:** run `trackB/notebook/neural_network.ipynb` from its notebook directory in the GitHub checkout. It downloads the metadata and the reproducible image subset into `data/`, caches completed downloads, and preserves the official splits by church. The full image archive is not required on disk.
+**For training or evaluation:** run `trackA2/notebook/neural_network.ipynb` from its notebook directory in the GitHub checkout. It downloads the metadata and the reproducible image subset into `data/`, caches completed downloads, and preserves the official splits by church. The full image archive is not required on disk.
 
 **For prediction:** the dataset is not required. Download `model.pt` and `classes.json` from this model repository and provide your own church photograph, as shown below.
 
@@ -256,7 +256,7 @@ print(dict(zip(CLASSES, [round(p, 3) for p in probabilities.tolist()])))
 
 ## Reproducibility
 
-The full pipeline is in the GitHub repository: https://github.com/iaac-maai/5-day4-assignment. In the GitHub checkout, run `trackB/notebook/neural_network.ipynb` with the packages in `trackB/requirements.txt` (seed 42 everywhere). The [notebook hosted here](https://huggingface.co/iaac-maai/day4_team5_church_style_classifier/resolve/main/neural_network.ipynb) also works in a standalone project: place it in a `notebook/` folder as described above.
+The full pipeline is in the GitHub repository: https://github.com/iaac-maai/5-day4-assignment. In the GitHub checkout, run `trackA2/notebook/neural_network.ipynb` with the packages in `trackA2/requirements.txt` (seed 42 everywhere). The [notebook hosted here](https://huggingface.co/iaac-maai/day4_team5_church_style_classifier/resolve/main/neural_network.ipynb) also works in a standalone project: place it in a `notebook/` folder as described above.
 
 ## Authors and licence
 
@@ -268,4 +268,4 @@ The checkpoint uses torchvision, rather than Transformers AutoModel. Reconstruct
 
 ## GitHub folder layout
 
-The GitHub repository separates `trackA/` (Melbourne house prices) and `trackB/` (this classifier). This model card is at `trackB/models/README.md`; the notebook is at `trackB/notebook/neural_network.ipynb`. Data, figures, weights, and dependencies belong to `trackB/`. Hugging Face keeps the model files at the repository root, so its download and prediction commands above remain valid.
+The GitHub repository separates `trackA1/` (Melbourne house prices) and `trackA2/` (this classifier). This model card is at `trackA2/models/README.md`; the notebook is at `trackA2/notebook/neural_network.ipynb`. Data, figures, weights, and dependencies belong to `trackA2/`. Hugging Face keeps the model files at the repository root, so its download and prediction commands above remain valid.
